@@ -1,0 +1,50 @@
+services:
+  # --- BACKEND API SERVICE ---
+  api:
+    build: .
+    container_name: appifylab_api
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    environment:
+      - PORT=5000
+      - REDIS_URL=redis://redis:6379 
+      # Single quotes protect special characters from YAML parsing issues
+      - DATABASE_URL='postgresql://admin:buddy%40script%23db@host.docker.internal:5432/buddyscriptdb'
+    depends_on:
+      - redis
+
+  # --- FRONTEND NEXT.JS SERVICE ---
+  frontend:
+    build:
+      context: ./Appifylabtestfrontend
+      dockerfile: Dockerfile
+    container_name: appifylab_home
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./Appifylabtestfrontend:/app
+      - /app/node_modules
+      - /app/.next
+    # Runs 'next dev' for hot-reloading during development
+    command: npm run dev 
+    environment:
+      - PORT=3000
+      - NEXT_PUBLIC_API_URL=http://localhost:5000
+    depends_on:
+      - api
+
+  # --- CACHE SERVICE ---
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: always
+
+volumes:
+  redis_data:
