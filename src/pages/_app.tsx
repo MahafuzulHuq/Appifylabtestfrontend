@@ -4,7 +4,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import "@/styles/assets/css/bootstrap.min.css";
 import "@/styles/assets/css/common.css";
 import "@/styles/assets/css/main.css";
-import "@/styles/assets/css/responsive.css";
+import "@/styles/assets/css/responsive.css"; 
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
