@@ -1,10 +1,20 @@
-# Nestjs specific
+# Next.js & NestJS build outputs
+.next/
 /dist
-/node_modules
 /build
-/tmp
+/out 
 
-# Logs
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+package-lock.json
+
+# Logs and Temporaries
+/tmp
+.tmp
+.temp
 logs
 *.log
 npm-debug.log*
@@ -13,12 +23,27 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 
-# dotenv environment variable files
+# dotenv environment variable files (Keep your secrets safe!)
 .env
+.env.local
 .env.development
+.env.development.local
 .env.test
+.env.test.local
 .env.production
+.env.production.local
 
-# temp directory
-.temp
-.tmp
+# Vercel & Firebase deployment artifacts
+.vercel
+.firebase/
+
+# Editor and OS artifacts
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
